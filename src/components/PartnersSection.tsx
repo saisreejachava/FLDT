@@ -312,7 +312,7 @@ export default function PartnersSection() {
       <div style={{ position: 'absolute', top: '8%', left: '-200px', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', bottom: '8%', right: '-200px', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(95,176,255,0.04) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
-      <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
+      <div className="responsive-container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
         {/* Header */}
         <div ref={titleRef} style={{ marginBottom: '72px' }}>
           <p
@@ -330,7 +330,7 @@ export default function PartnersSection() {
           >
             07 — Collaborators
           </p>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', flexWrap: 'wrap' }}>
+          <div className="responsive-section-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', flexWrap: 'wrap' }}>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
@@ -418,7 +418,7 @@ export default function PartnersSection() {
         `}</style>
 
         {/* Carousel header strip — hint + nav arrows */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', gap: '20px' }}>
+        <div className="partners-carousel-header" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', gap: '20px' }}>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.22em', color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase' }}>
             {PARTNERS.length} partners · scroll horizontally to explore
           </span>

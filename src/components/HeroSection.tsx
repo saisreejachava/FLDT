@@ -655,7 +655,7 @@ export default function HeroSection() {
       <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 30% 50%, transparent 25%, rgba(2,4,12,0.5) 100%)', pointerEvents: 'none' }} />
 
-      <div style={{ position: 'relative', zIndex: 10, padding: '0 60px', maxWidth: '1200px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+      <div className="hero-content" style={{ position: 'relative', zIndex: 10, padding: '0 60px', maxWidth: '1200px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(201,168,76,0.12)', border: '1px solid rgba(201,168,76,0.35)', borderRadius: '100px', padding: '6px 18px', marginBottom: '32px', animation: 'fade-up 1s ease 0.2s both' }}>
           <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-gold)', display: 'inline-block' }} />
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.25em', color: 'var(--color-gold)', textTransform: 'uppercase' }}>Florida Digital Twin · FLDT</span>
@@ -671,7 +671,7 @@ export default function HeroSection() {
           To transform Florida from the most at-risk state to the most prepared state in one generation through resilient and regenerative design, investment, and development.
         </p>
 
-        <div style={{ display: 'flex', gap: '0', animation: 'fade-up 1s ease 0.75s both', marginBottom: '44px', border: '1px solid rgba(201,168,76,0.18)', background: 'rgba(2,4,12,0.55)', backdropFilter: 'blur(12px)' }}>
+        <div className="hero-stats" style={{ display: 'flex', gap: '0', animation: 'fade-up 1s ease 0.75s both', marginBottom: '44px', border: '1px solid rgba(201,168,76,0.18)', background: 'rgba(2,4,12,0.55)', backdropFilter: 'blur(12px)' }}>
           {[{ n: '5', label: 'Platform Outputs', color: 'var(--color-gold)' }, { n: '3', label: 'Institutional Pillars', color: '#4a90d9' }, { n: '1', label: 'Generation Horizon', color: '#e85d5d' }].map((s, i) => (
             <div key={s.label} style={{ padding: '20px 32px', borderRight: i < 2 ? '1px solid rgba(201,168,76,0.15)' : 'none', textAlign: 'center' }}>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '36px', fontWeight: 900, color: s.color, lineHeight: 1, letterSpacing: '-0.03em' }}>{s.n}</div>
@@ -680,7 +680,7 @@ export default function HeroSection() {
           ))}
         </div>
 
-        <div style={{ display: 'flex', gap: '16px', animation: 'fade-up 1s ease 0.9s both' }}>
+        <div className="hero-actions" style={{ display: 'flex', gap: '16px', animation: 'fade-up 1s ease 0.9s both' }}>
           <a href="#pillars" style={{ fontFamily: 'var(--font-body)', fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-void)', background: 'var(--color-gold)', textDecoration: 'none', padding: '15px 38px', borderRadius: '2px', transition: 'all 0.3s ease' }}
             onMouseEnter={e => { e.currentTarget.style.background = '#e8b84b'; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 16px 36px rgba(201,168,76,0.35)' }}
             onMouseLeave={e => { e.currentTarget.style.background = 'var(--color-gold)'; e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none' }}>
@@ -694,7 +694,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div style={{ position: 'absolute', top: '50%', right: '32px', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', pointerEvents: 'none' }}>
+      <div className="hero-side-label" style={{ position: 'absolute', top: '50%', right: '32px', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', pointerEvents: 'none' }}>
         <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.25em', color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase', writingMode: 'vertical-rl' }}>Florida Digital Twin · {new Date().getFullYear()}</span>
         <div style={{ width: '1px', height: '60px', background: 'linear-gradient(to bottom, rgba(201,168,76,0.5), transparent)' }} />
       </div>

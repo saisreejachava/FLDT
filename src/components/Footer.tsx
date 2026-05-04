@@ -38,9 +38,9 @@ export default function Footer() {
         pointerEvents: 'none',
       }} />
 
-      <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
+      <div className="responsive-container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
         {/* Top: Brand + tagline */}
-        <div style={{
+        <div className="footer-top" style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-start',
@@ -110,7 +110,7 @@ export default function Footer() {
         </div>
 
         {/* Column links */}
-        <div style={{
+        <div className="footer-grid" style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(5, 1fr)',
           gap: '40px',
@@ -153,7 +153,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div style={{
+        <div className="footer-bottom" style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',

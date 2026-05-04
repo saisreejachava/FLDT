@@ -1603,7 +1603,7 @@ export default function CinematicSection() {
         </div>
 
         {/* Vertical label */}
-        <div style={{ position: 'absolute', top: '50%', left: '36px', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
+        <div className="cinema-side-label" style={{ position: 'absolute', top: '50%', left: '36px', transform: 'translateY(-50%)', pointerEvents: 'none' }}>
           <span
             style={{
               fontFamily: 'var(--font-mono)',
@@ -1623,6 +1623,7 @@ export default function CinematicSection() {
             text via z-index, so anything blurry is the background, never the
             text. */}
         <div
+          className="cinema-caption"
           style={{
             position: 'absolute',
             bottom: '60px',

@@ -237,10 +237,11 @@ export default function BlogSection() {
         }}
       />
 
-      <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
+      <div className="responsive-container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
         {/* Header */}
         <div
           ref={titleRef}
+          className="responsive-section-header"
           style={{
             display: 'flex',
             alignItems: 'flex-end',
@@ -318,6 +319,7 @@ export default function BlogSection() {
 
         {/* Posts grid (2x2) */}
         <div
+          className="two-column-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(2, 1fr)',

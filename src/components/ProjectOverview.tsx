@@ -551,7 +551,7 @@ export default function ProjectOverview() {
       {/* Floating data particles drifting through the section */}
       <FloatingParticles />
 
-      <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
+      <div className="responsive-container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
         {/* Header */}
         <div ref={titleRef} style={{ marginBottom: '72px' }}>
           <p
@@ -569,7 +569,7 @@ export default function ProjectOverview() {
           >
             03 — Platform Capabilities
           </p>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', flexWrap: 'wrap' }}>
+          <div className="responsive-section-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', flexWrap: 'wrap' }}>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
@@ -624,6 +624,7 @@ export default function ProjectOverview() {
 
         {/* Capability cards (2x2) */}
         <div
+          className="two-column-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(2, 1fr)',

@@ -274,7 +274,7 @@ export default function TimelineSection() {
       <div style={{ position: 'absolute', top: '6%', right: '-200px', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(201,168,76,0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', bottom: '6%', left: '-200px', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(95,176,255,0.05) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
-      <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
+      <div className="responsive-container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px', position: 'relative' }}>
         {/* Header */}
         <div ref={titleRef} style={{ marginBottom: '88px' }}>
           <p
@@ -292,7 +292,7 @@ export default function TimelineSection() {
           >
             05 — Project Roadmap
           </p>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', flexWrap: 'wrap' }}>
+          <div className="responsive-section-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px', flexWrap: 'wrap' }}>
             <h2
               style={{
                 fontFamily: 'var(--font-display)',
@@ -365,6 +365,7 @@ export default function TimelineSection() {
               const side: 'left' | 'right' = i % 2 === 0 ? 'left' : 'right'
               return (
                 <div
+                  className="timeline-row"
                   key={p.num}
                   style={{
                     display: 'grid',
@@ -380,6 +381,9 @@ export default function TimelineSection() {
                   {/* Center marker */}
                   <div style={{ gridColumn: 2, display: 'flex', justifyContent: 'center' }}>
                     <PhaseMarker phase={p} index={i} />
+                  </div>
+                  <div className="timeline-mobile-card">
+                    <PhaseCard phase={p} index={i} side="right" />
                   </div>
                   {/* Right side */}
                   <div style={{ gridColumn: 3 }}>

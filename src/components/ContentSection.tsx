@@ -508,14 +508,14 @@ export default function ContentSection() {
       <div style={{ position: 'absolute', top: '8%', right: '-200px', width: '600px', height: '600px', background: 'radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 70%)', pointerEvents: 'none' }} />
       <div style={{ position: 'absolute', bottom: '15%', left: '-150px', width: '500px', height: '500px', background: 'radial-gradient(circle, rgba(74,144,217,0.04) 0%, transparent 70%)', pointerEvents: 'none' }} />
 
-      <div style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px' }}>
+      <div className="responsive-container" style={{ maxWidth: '1300px', margin: '0 auto', padding: '0 48px' }}>
 
         {/* Header */}
         <div ref={titleRef} style={{ marginBottom: '88px' }}>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.3em', color: 'var(--color-gold)', textTransform: 'uppercase', marginBottom: '22px', opacity: titleVisible ? 1 : 0, transform: titleVisible ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.7s ease' }}>
             02 — FLDT Platform
           </p>
-          <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px' }}>
+          <div className="responsive-section-header" style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '48px' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(40px, 5vw, 72px)', fontWeight: 900, color: '#fff', lineHeight: 1.0, letterSpacing: '-0.03em', maxWidth: '560px', opacity: titleVisible ? 1 : 0, transform: titleVisible ? 'translateY(0)' : 'translateY(30px)', transition: 'all 0.7s ease 0.15s' }}>
               Built for<br />Florida's<br /><em style={{ color: 'var(--color-gold)', fontStyle: 'italic' }}>resilience.</em>
             </h2>
@@ -526,7 +526,7 @@ export default function ContentSection() {
         </div>
 
         {/* Stats */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: 'rgba(201,168,76,0.1)', marginBottom: '100px' }}>
+        <div className="four-column-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1px', background: 'rgba(201,168,76,0.1)', marginBottom: '100px' }}>
           {FLDT_STATS.map((stat, i) => <StatCard key={stat.label} {...stat} index={i} />)}
         </div>
 
@@ -537,7 +537,7 @@ export default function ContentSection() {
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.25em', color: 'rgba(255,255,255,0.28)', textTransform: 'uppercase' }}>Institutional Pillars</span>
             <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.07)' }} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'rgba(255,255,255,0.04)' }}>
+          <div className="three-column-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1px', background: 'rgba(255,255,255,0.04)' }}>
             {FLDT_PILLARS.map((p, i) => <PillarCard key={p.title} {...p} index={i} />)}
           </div>
         </div>

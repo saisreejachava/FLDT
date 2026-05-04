@@ -26,6 +26,7 @@ export default function Navbar() {
 
   return (
     <nav
+      className="site-nav"
       style={{
         position: 'fixed',
         top: 0,
@@ -41,7 +42,7 @@ export default function Navbar() {
         padding: scrolled ? '16px 48px' : '28px 48px',
       }}
     >
-      <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div className="site-nav-inner" style={{ maxWidth: '1400px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Logo */}
         <a href="#" style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '1px' }}>
           <span style={{
@@ -62,7 +63,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div style={{ display: 'flex', gap: '40px', alignItems: 'center' }}>
+        <div className="site-nav-links" style={{ display: 'flex', gap: '40px', alignItems: 'center' }}>
           {NAV_LINKS.map(link => (
             <a
               key={link.label}
