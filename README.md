@@ -1,157 +1,113 @@
-# FLDT Digital Twin Website
+# Florida Digital Twin — Landing site
 
-A cinematic, scroll-driven React website for presenting a Jacksonville-focused digital twin concept. The project combines an animated skyline hero, geospatial platform messaging, interactive capability sections, roadmap content, updates, partner information, and a footer experience into a polished single-page web application.
+A React + Vite front end for the **Florida Digital Twin (FLDT)** initiative: home page, product framework, about story, team directory, and a file-based blog. The UI uses a dark “aether” themed design system with hero video/frame sequences, tabbed product visuals, and optional ArcGIS integration.
 
-## Project Overview
+## Tech stack
 
-This website was created as a take-home assessment project to communicate the vision of a Florida / Jacksonville digital twin platform. It uses motion, canvas animation, WebGL-ready dependencies, and responsive UI sections to make the concept feel immersive and modern.
+- **React 18** + **TypeScript**
+- **Vite 7** (`@vitejs/plugin-react`)
+- **react-router-dom** (layout + routes)
+- **@arcgis/core** (~4.32) — map SDK; assets are copied into `dist/arcgis-assets` at build time
+- **yaml** — parsing blog front matter
+- Blog bodies use **`.mdoc`** (Markdown) alongside **`index.yaml`** per post
 
-The site highlights:
+## Prerequisites
 
-- A dynamic Jacksonville skyline hero with animated day/night ambience.
-- Platform capability cards for 3D geospatial visualization, real-time data layers, infrastructure modeling, and research collaboration.
-- FLDT product and institutional pillar sections.
-- A project roadmap with complete, active, and upcoming phases.
-- Blog/update and partner-style sections for a fuller product narrative.
-- A polished footer with Jacksonville visitor and city-resource content.
+- **Node.js** (LTS recommended)
+- **npm** (project uses `package-lock.json` if present)
 
-## Tech Stack
+## Scripts
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Framer Motion
-- GSAP
-- Three.js ecosystem packages:
-  - `three`
-  - `@react-three/fiber`
-  - `@react-three/drei`
-  - `@react-three/postprocessing`
+| Command | Description |
+| -------- | ----------- |
+| `npm run dev` | Dev server (default port **5175**) |
+| `npm run build` | Production build to `dist/` (Node heap raised for the static copy step) |
+| `npm run preview` | Serve `dist/` locally on port **5175** |
+| `npm run jax-sequence:mp4` | Optional: encode `public/jax_sequence/jax_*.png` into an MP4 via ffmpeg |
 
-## Project Structure
-
-```text
-jax-city-2/
-├── src/
-│   ├── components/
-│   │   ├── BlogSection.tsx
-│   │   ├── CinematicSection.tsx
-│   │   ├── ContentSection.tsx
-│   │   ├── CustomCursor.tsx
-│   │   ├── Footer.tsx
-│   │   ├── HeroSection.tsx
-│   │   ├── InteractiveSection.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── PartnersSection.tsx
-│   │   ├── ProjectOverview.tsx
-│   │   └── TimelineSection.tsx
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── tsconfig.app.json
-├── tsconfig.node.json
-└── vite.config.ts
-```
-
-## Getting Started
-
-### Prerequisites
-
-Install Node.js and npm before running the project. This project was built with a modern Node/Vite setup.
-
-Recommended:
-
-- Node.js 20 or newer
-- npm 10 or newer
-
-### Installation
+## Local development
 
 ```bash
 npm install
-```
-
-### Run Locally
-
-```bash
 npm run dev
 ```
 
-Then open the local URL shown in the terminal, usually:
+Open **http://localhost:5175**.
 
-```text
-http://localhost:5173
-```
+### API proxy
 
-### Build for Production
+`vite.config.ts` proxies **`/api/v1`** to **`http://localhost:8081`** (useful if you run a separate backend).
+
+### CMS (Decap)
+
+In dev, **`/cms`** is served from `public/cms/` (static Decap CMS shell + `config.yml`). Use this only when you are wiring or authoring against that workflow.
+
+### Blog images
+
+Dev middleware serves:
+
+- `/content-images/:slug/:file` → `content/posts/:slug/:file`
+- `/images/blog/*` and some root image paths → `public/images/blog` or co-located post assets
+
+## Production build
 
 ```bash
 npm run build
 ```
 
-The production build will be generated in the `dist/` folder.
+Output is **`dist/`**, including copied ArcGIS assets (`arcgis-assets/**`).
 
-### Preview Production Build
+## Routes
 
-```bash
-npm run preview
+| Path | Page |
+|------|------|
+| `/` | Landing — hero, insight feed, communities, product layers strip, resources, blog teaser, partners |
+| `/products` | Product framework — Platforms / Tools / Interfaces tabs + copy |
+| `/about` | About — institutional pillars with SVG illustrations |
+| `/people` | Team grid (sample data; cards link-style UI) |
+| `/blogs` | Blog index |
+| `/blogs/:slug` | Single post from `content/posts` |
+
+All of the above render inside **`SiteLayout`** (navbar + footer).
+
+## Project layout (high level)
+
+```
+src/
+  App.tsx              # Route table
+  main.tsx             # React root + BrowserRouter
+  pages/               # LandingPage, ProductsPage, AboutPage, PeoplePage, BlogsPage, BlogPostPage
+  components/
+    layout/            # SiteLayout, SiteNavbar, SiteFooter, FooterAnimatic
+    landing/           # Hero sequence, typing headline, insight feed, Jax scroll sequence, partners, …
+    blog/              # Blog cards + home section
+    products/          # ProductsTabVisual (tab SVGs)
+    about/             # AboutPillarVisual
+    people/            # PeopleCard, PeopleCornerChip
+  data/                # e.g. product layer copy
+  lib/                 # e.g. blog loading (`content/posts` via import.meta.glob)
+  styles/              # global.css imports design-system, landing, blogs, people, about, …
+content/
+  posts/<slug>/        # index.yaml + content.mdoc (+ images)
+public/
+  cms/                 # Decap CMS static files
+  images/, jax_sequence/, …
 ```
 
-## Available Scripts
+## Blog content
 
-```bash
-npm run dev
-```
+Each post lives under **`content/posts/<slug>/`**:
 
-Starts the Vite development server.
+- **`index.yaml`** — front matter (title, date, excerpt, tags, etc.)
+- **`content.mdoc`** — Markdown body
 
-```bash
-npm run build
-```
+Posts are discovered at build/dev time through Vite glob imports (`src/lib/blog.ts`).
 
-Runs TypeScript build checks and creates the production Vite build.
+## Environment notes
 
-```bash
-npm run preview
-```
+- **ArcGIS**: Large asset tree is excluded from pre-bundling (`optimizeDeps.exclude`) and duplicated into `dist` by **`vite-plugin-static-copy`**.
+- **Memory**: `build` uses `node --max-old-space-size=6144` so the copy step can complete on large trees.
 
-Serves the production build locally for review.
+## License / ownership
 
-```bash
-npm run lint
-```
-
-Runs ESLint across the project.
-
-## Design and Development Notes
-
-- Google Stitch was used for design exploration, prototyping, and visual style direction.
-- Claude Code was used to help generate and refine the website implementation.
-- The final project was reviewed, organized, and prepared for GitHub/Vercel deployment.
-
-## Deployment
-
-This project is ready to deploy on Vercel as a Vite React application.
-
-Recommended Vercel settings:
-
-- Framework Preset: `Vite`
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Install Command: `npm install`
-
-## GitHub
-
-This folder may not already be initialized as a Git repository. If it is your first time pushing this project, initialize Git, commit the files, create a GitHub repository, and push the code to GitHub.
-
-## Author
-
-Saisreeja Chava
-
-## Acknowledgements
-
-This project was completed as part of a take-home assessment. Google Stitch was used for design/prototyping support, and Claude Code was used as an AI-assisted coding tool during website generation and refinement.
+This repository is marked **private** in `package.json`. Add your organization’s license or usage terms here if you publish or redistribute the code.
