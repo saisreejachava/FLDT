@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { BlogPostMeta, categoryConfig, formatDate, calculateReadingTime } from '../../lib/blog'
+import type { BlogPostMeta } from '../../lib/blog'
+import { categoryConfig, formatDate, calculateReadingTime } from '../../lib/blog'
 
 interface BlogCardProps {
   post: BlogPostMeta
