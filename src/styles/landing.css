@@ -633,13 +633,21 @@ body::after {
   z-index: 2;
 }
 
+/* Let grid children shrink so long headlines don’t force horizontal overflow */
+.hero-grid > .hero-copy,
+.hero-grid > .hero-visual {
+  min-width: 0;
+}
+
 .hero-copy h1 {
   margin: 0 0 14px;
+  max-width: 100%;
   font-size: var(--fs-display);
   font-weight: var(--fw-display);
   line-height: var(--lh-display);
   letter-spacing: var(--ls-display);
   text-shadow: 0 0 28px rgba(0, 240, 255, 0.12), 0 2px 24px rgba(0, 0, 0, 0.45);
+  overflow-wrap: anywhere;
 }
 
 .hero-copy__intro {
@@ -1060,11 +1068,12 @@ a.hero-insight-feed__row:hover .hero-insight-feed__link-ico {
 }
 
 .hero-copy {
-  margin-top: 250px;
-  margin-left: -220px;
+  margin-top: clamp(120px, 18vh, 250px);
+  margin-left: 0;
   align-self: end;
   position: relative;
   z-index: 2;
+  max-width: 100%;
 }
 
 .eyebrow {
@@ -1972,9 +1981,8 @@ a.hero-insight-feed__row:hover .hero-insight-feed__link-ico {
 }
 
 .typing-headline {
-  display: inline-flex;
-  align-items: baseline;
-  white-space: nowrap;
+  display: inline;
+  white-space: normal;
 }
 
 .typing-static {
@@ -2036,8 +2044,8 @@ a.hero-insight-feed__row:hover .hero-insight-feed__link-ico {
    ========================================== */
 @media (max-width: 1024px) {
   .hero-copy {
-    margin-left: -100px;
-    margin-top: 180px;
+    margin-left: 0;
+    margin-top: clamp(80px, 14vh, 180px);
   }
 
   .hero-card {
