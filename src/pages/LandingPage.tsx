@@ -76,6 +76,12 @@ const HEADLINE_CITIES = ['Tampa', 'Miami', 'Jacksonville', 'Orlando', 'Tallahass
 const HERO_INSIGHT_FEED: readonly HeroInsightItem[] = [
   {
     tag: 'Pattern',
+    title: 'Community vulnerability lenses',
+    subtitle: 'Socioeconomic context fused with hazard footprints statewide.',
+    to: '/blogs',
+  },
+  {
+    tag: 'Pattern',
     title: 'Coastal exposure stacking',
     subtitle: 'Surge layers, parcels, and population signals in one resilience index.',
     to: '/blogs',
@@ -102,12 +108,6 @@ const HERO_INSIGHT_FEED: readonly HeroInsightItem[] = [
     tag: 'Brief',
     title: 'Twin QA checkpoints',
     subtitle: 'Versioning meshes, geodata, and scenarios for audit-ready twins.',
-    to: '/blogs',
-  },
-  {
-    tag: 'Pattern',
-    title: 'Community vulnerability lenses',
-    subtitle: 'Socioeconomic context fused with hazard footprints statewide.',
     to: '/blogs',
   },
 ]
@@ -197,8 +197,8 @@ export default function LandingPage() {
                     </div>
                   </div>
                 </div>
+                <PeopleCornerChip className="people-corner-chip--landing-hero" />
               </div>
-              <PeopleCornerChip className="people-corner-chip--landing-hero" />
             </div>
           </div>
         </section>

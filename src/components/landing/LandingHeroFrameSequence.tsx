@@ -33,8 +33,12 @@ export function LandingHeroFrameSequence() {
   const bufferARef = useRef<HTMLImageElement | null>(null)
   const bufferBRef = useRef<HTMLImageElement | null>(null)
   const [visible, setVisible] = useState(false)
-  /** false until client reads `prefers-reduced-motion` so we don't animate on first paint incorrectly. */
-  const [motionOk, setMotionOk] = useState(false)
+  /** Sync with reduced-motion on first paint so we don’t swap hero markup after mount (avoids a flash). */
+  const [motionOk, setMotionOk] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')

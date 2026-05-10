@@ -60,16 +60,15 @@
   color: rgba(148, 163, 184, 0.95);
 }
 
-/* Hero: pinned to bottom-right of the hero visual column (not under the neighborhood card) */
+/* Hero: below the neighborhood card with clear space; stack sits low in the hero column */
 .people-corner-chip--landing-hero {
   pointer-events: auto;
-  position: absolute;
-  right: max(12px, env(safe-area-inset-right, 0px));
-  bottom: max(10px, env(safe-area-inset-bottom, 0px));
-  left: auto;
-  top: auto;
+  position: relative;
   z-index: 4;
-  max-width: min(268px, calc(100% - 24px));
+  flex-shrink: 0;
+  margin-top: clamp(40px, 7vh, 96px);
+  align-self: flex-end;
+  max-width: min(268px, 100%);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.06) inset,
     0 14px 36px rgba(0, 0, 0, 0.4),
@@ -78,9 +77,9 @@
 
 @media (max-width: 768px) {
   .people-corner-chip--landing-hero {
-    right: max(14px, env(safe-area-inset-right, 0px));
-    bottom: max(14px, env(safe-area-inset-bottom, 0px));
-    max-width: min(260px, calc(100vw - 28px));
+    margin-top: clamp(28px, 5vh, 48px);
+    align-self: center;
+    max-width: min(280px, 100%);
   }
 }
 

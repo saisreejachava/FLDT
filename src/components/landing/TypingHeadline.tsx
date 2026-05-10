@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useMemo } from 'react'
 
 /** Slight per-step variance so cadence reads more like real typing. */
 function humanizedMs(base: number) {
@@ -28,6 +28,12 @@ export function TypingHeadline({
   className,
   onPhraseChange,
 }: TypingHeadlineProps) {
+  /** Reserve width for longest city so typing short vs long names doesn’t jitter the layout. */
+  const phraseSlotCh = useMemo(
+    () => Math.max(1, ...phrases.map((p) => p.length)) + 0.35,
+    [phrases],
+  )
+
   const [displayText, setDisplayText] = useState(() => phrases[0] ?? '')
   const [phraseIndex, setPhraseIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
@@ -72,11 +78,13 @@ export function TypingHeadline({
   return (
     <span className={className}>
       <span className="typing-static">{staticText}</span>
-      <span className="typing-text" aria-live="polite">
-        {displayText}
-      </span>
-      <span className="typing-cursor" aria-hidden="true">
-        |
+      <span className="typing-phrase-slot" style={{ minWidth: `${phraseSlotCh}ch` }}>
+        <span className="typing-text" aria-live="polite">
+          {displayText}
+        </span>
+        <span className="typing-cursor" aria-hidden="true">
+          |
+        </span>
       </span>
     </span>
   )
