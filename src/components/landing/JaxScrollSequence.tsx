@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { keyStatements } from '../../data/keyStatements'
+import '../../styles/jax-scroll-sequence.css'
 
 /** Must match files in `public/jax-sequence` (frame_0001.jpg …). */
 const FRAME_COUNT = 130
 
-/**
- * Easing toward live scroll progress (lower = smoother / more inertia; higher = snappier).
- * rAF samples scroll every frame while visible, so we can keep this fairly low.
- */
 const PROGRESS_EASE = 0.085
 
 const getFrameSrc = (index: number) =>
@@ -28,6 +24,10 @@ function getCoverDims(
   return { x, y: 0, w, h }
 }
 
+/**
+ * Scroll-scrubbed Jacksonville aerial frame sequence (sticky full-viewport canvas).
+ * Copy / “dock” UI intentionally omitted — use on Communities (and elsewhere) as motion only.
+ */
 export function JaxScrollSequence() {
   const sectionRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
@@ -55,7 +55,6 @@ export function JaxScrollSequence() {
     let shownProgress = 0
     let rafId = 0
     let inView = false
-    /** Matches ctx scale from `resize` — used to clear in device pixels before drawing. */
     let dprCss = 1
 
     const readScrollProgress = (): number => {
@@ -71,16 +70,6 @@ export function JaxScrollSequence() {
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       ctx.setTransform(dprCss, 0, 0, dprCss, 0, 0)
-    }
-
-    /** Same destination rect for both blended frames — avoids horizontal “jitter” from per-frame letterboxing. */
-    const syncScrollCopyVars = (progress: number) => {
-      const idx = Math.min(2, Math.floor(progress * 3))
-      const localT = Math.min(1, Math.max(0, progress * 3 - idx))
-      section.style.setProperty('--jax-seg', String(idx))
-      section.style.setProperty('--jax-local', String(localT))
-      section.style.setProperty('--jax-p', progress.toFixed(5))
-      section.dataset.jaxSeg = String(idx)
     }
 
     const drawAtProgress = (progress: number) => {
@@ -137,7 +126,6 @@ export function JaxScrollSequence() {
       ctx.imageSmoothingEnabled = true
       ctx.imageSmoothingQuality = 'high'
       drawAtProgress(shownProgress)
-      syncScrollCopyVars(shownProgress)
     }
 
     const tick = () => {
@@ -151,7 +139,6 @@ export function JaxScrollSequence() {
         shownProgress = targetProgress
       }
       drawAtProgress(shownProgress)
-      syncScrollCopyVars(shownProgress)
       rafId = requestAnimationFrame(tick)
     }
 
@@ -171,10 +158,8 @@ export function JaxScrollSequence() {
       targetProgress = readScrollProgress()
       shownProgress = targetProgress
       resize()
-      syncScrollCopyVars(shownProgress)
     }
 
-    /** IntersectionObserver can fire after first paint — prime loop if already on screen. */
     const primeVisibility = () => {
       const r = section.getBoundingClientRect()
       const vh = window.innerHeight || document.documentElement.clientHeight
@@ -202,10 +187,14 @@ export function JaxScrollSequence() {
       init()
       primeVisibility()
     } else if (images[0]) {
-      images[0].addEventListener('load', () => {
-        init()
-        primeVisibility()
-      }, { once: true })
+      images[0].addEventListener(
+        'load',
+        () => {
+          init()
+          primeVisibility()
+        },
+        { once: true },
+      )
     }
 
     window.addEventListener('resize', resize)
@@ -219,61 +208,25 @@ export function JaxScrollSequence() {
   }, [images])
 
   return (
-    <section className="jax-scroll-section" ref={sectionRef} data-jax-seg="0">
+    <section className="jax-scroll-section" ref={sectionRef} aria-label="Jacksonville aerial scroll sequence">
       <div className="jax-scroll-inner">
         <canvas ref={canvasRef} className="jax-scroll-canvas" />
         <div className="jax-scroll-overlay">
-          <div className="container jax-scroll-copy jax-scroll-ksp">
-            <header className="jax-ksp-hero" aria-label="Sequence context">
-              <div className="jax-ksp-hero__row">
-                <div className="jax-ksp-hero__brand">
-                  <span className="jax-ksp-hero__beacon" aria-hidden />
-                  <span className="jax-ksp-hero__brand-text">Florida Digital Twin</span>
+          <div className="container jax-scroll-minimal">
+            <header className="jax-scroll-hero" aria-label="Sequence context">
+              <div className="jax-scroll-hero__row">
+                <div className="jax-scroll-hero__brand">
+                  <span className="jax-scroll-hero__beacon" aria-hidden />
+                  <span className="jax-scroll-hero__brand-text">Florida Digital Twin</span>
                 </div>
-                <p className="jax-ksp-hero__title">Jacksonville · aerial sequence</p>
-                <div className="jax-ksp-hero__cue" aria-hidden>
-                  <span className="jax-ksp-hero__cue-line" />
-                  <span className="jax-ksp-hero__cue-label">Scroll</span>
+                <p className="jax-scroll-hero__title">Jacksonville · aerial sequence</p>
+                <div className="jax-scroll-hero__cue" aria-hidden>
+                  <span className="jax-scroll-hero__cue-line" />
+                  <span className="jax-scroll-hero__cue-label">Scroll</span>
                 </div>
               </div>
-              <p className="jax-ksp-hero__sub">
-                Glide through the strip—three beats surface in the dock: Purpose, Definition, Proposition.
-              </p>
+              <p className="jax-scroll-hero__sub">Scroll the page to glide through the strip.</p>
             </header>
-            <div className="jax-ksp-board">
-              <div className="jax-ksp-dock">
-                <div className="jax-ksp-dock__rail">
-                  <div className="jax-ksp-dock__progress" aria-hidden>
-                    <div className="jax-ksp-dock__progress-fill" />
-                  </div>
-                  <ol className="jax-ksp-dock__steps">
-                    {keyStatements.map((row, i) => (
-                      <li key={row.title} className="jax-ksp-dock__step" data-step={i}>
-                        <span className="jax-ksp-dock__step-num">{String(i + 1).padStart(2, '0')}</span>
-                        <span className="jax-ksp-dock__step-label">{row.title}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-                <div className="jax-ksp-dock__body">
-                  {keyStatements.map((row, i) => (
-                    <div
-                      className="jax-ksp-row"
-                      key={row.title}
-                      style={{ ['--jax-row' as string]: String(i) }}
-                    >
-                      <div className="jax-ksp-left">
-                        <p className="jax-ksp-label">{row.title}</p>
-                        <p className="jax-ksp-question">{row.question}</p>
-                      </div>
-                      <div className="jax-ksp-right">
-                        <p className="jax-ksp-answer">{row.body}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>

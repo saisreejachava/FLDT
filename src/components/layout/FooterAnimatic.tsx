@@ -3,29 +3,31 @@ import '../../styles/footer-animatic.css'
 
 type Bld = { x: number; w: number; h: number; step?: boolean }
 
+/** 2D skyline silhouette — neutral towers suggesting a riverfront CBD */
 const SKYLINE: Bld[] = [
-  { x: 16, w: 34, h: 52 },
-  { x: 52, w: 42, h: 86 },
-  { x: 96, w: 36, h: 62 },
-  { x: 134, w: 48, h: 102, step: true },
-  { x: 184, w: 32, h: 56 },
-  { x: 218, w: 46, h: 94 },
-  { x: 266, w: 38, h: 70 },
-  { x: 306, w: 52, h: 108, step: true },
-  { x: 360, w: 34, h: 58 },
-  { x: 396, w: 44, h: 88 },
-  { x: 442, w: 40, h: 74 },
-  { x: 484, w: 36, h: 60 },
-  { x: 522, w: 50, h: 96 },
-  { x: 574, w: 32, h: 54 },
-  { x: 608, w: 40, h: 78 },
-  { x: 650, w: 38, h: 66 },
+  { x: 14, w: 32, h: 48 },
+  { x: 48, w: 38, h: 72 },
+  { x: 88, w: 34, h: 58 },
+  { x: 126, w: 46, h: 96, step: true },
+  { x: 176, w: 30, h: 52 },
+  { x: 208, w: 44, h: 88 },
+  { x: 256, w: 36, h: 64 },
+  { x: 296, w: 50, h: 104, step: true },
+  { x: 350, w: 32, h: 54 },
+  { x: 386, w: 42, h: 82 },
+  { x: 432, w: 38, h: 70 },
+  { x: 474, w: 34, h: 56 },
+  { x: 512, w: 48, h: 92 },
+  { x: 564, w: 30, h: 50 },
+  { x: 598, w: 36, h: 74 },
+  { x: 638, w: 34, h: 62 },
 ]
 
-const HORIZON = 168
-const YEAR = new Date().getFullYear()
+/** Horizontal shift so the skyline cluster sits on the right (viewBox 1200 wide) */
+const SKYLINE_SHIFT = 520
+const HORIZON = 178
+const HIGHLIGHT_INDEX = 3
 
-/** topY = y-coordinate of the top edge of the lit window block */
 function windowsForBuilding(x: number, w: number, h: number, bi: number, topY?: number) {
   const pad = 3
   const cellW = 5
@@ -49,14 +51,14 @@ function windowsForBuilding(x: number, w: number, h: number, bi: number, topY?: 
             width={cellW}
             height={cellH}
             rx={0.5}
-            fill="#03060f"
-            opacity={0.92}
+            fill="#1a2333"
+            opacity={0.88}
           />,
         )
         continue
       }
       const mod = (r + c + bi * 3) % 8
-      const warm = hash % 4 === 1 ? '#fff7d6' : hash % 4 === 2 ? '#ffe066' : '#c9b896'
+      const warm = hash % 4 === 1 ? '#f6f0e4' : hash % 4 === 2 ? '#e8d9a8' : '#c5b896'
       nodes.push(
         <rect
           key={`l-${r}-${c}`}
@@ -74,337 +76,364 @@ function windowsForBuilding(x: number, w: number, h: number, bi: number, topY?: 
   return <g>{nodes}</g>
 }
 
-function SkylineBuilding(b: Bld & { bi: number }) {
-  const { x, w, h, step, bi } = b
+function SkylineBuilding(b: Bld & { bi: number; highlight?: boolean }) {
+  const { x, w, h, step, bi, highlight } = b
   const baseY = HORIZON - h
+  const fill = highlight ? '#3d4d62' : '#323c4e'
   return (
-    <g>
+    <g className={highlight ? 'footer-animatic__build footer-animatic__build--hl' : 'footer-animatic__build'}>
+      {highlight ? (
+        <>
+          <rect
+            className="footer-animatic__hl-glow"
+            x={x - 4}
+            y={baseY - 4}
+            width={w + 8}
+            height={h + (step ? 22 : 0) + 8}
+            rx={2}
+            fill="rgba(34, 211, 238, 0.12)"
+            stroke="none"
+          />
+          <rect
+            className="footer-animatic__hl-stroke"
+            x={x - 2}
+            y={baseY - 2}
+            width={w + 4}
+            height={h + (step ? 18 : 0) + 4}
+            rx={1}
+            fill="none"
+            stroke="#22d3ee"
+            strokeWidth={1.6}
+          />
+        </>
+      ) : null}
       <rect
         x={x}
         y={baseY}
         width={w}
         height={h}
-        fill="#080d18"
-        stroke="rgba(255,255,255,0.06)"
-        strokeWidth={0.4}
+        fill={fill}
+        stroke="rgba(0,0,0,0.28)"
+        strokeWidth={0.45}
       />
       {step ? (
         <rect
-          x={x + w * 0.15}
+          x={x + w * 0.12}
           y={baseY - 14}
-          width={w * 0.45}
+          width={w * 0.5}
           height={14}
-          fill="#0a1020"
-          stroke="rgba(255,255,255,0.05)"
+          fill="#2a3444"
+          stroke="rgba(0,0,0,0.22)"
           strokeWidth={0.35}
         />
       ) : null}
       {windowsForBuilding(x, w, h, bi)}
-      {step
-        ? windowsForBuilding(x + w * 0.15, w * 0.45, 12, bi + 20, baseY - 14)
-        : null}
+      {step ? windowsForBuilding(x + w * 0.12, w * 0.5, 12, bi + 20, baseY - 14) : null}
     </g>
   )
 }
 
-/** Isometric wireframe cube centered at (cx, cy); s = scale */
-function WireCube({
-  cx,
-  cy,
-  s,
-  className,
-  strokeMain,
-  strokeAlt,
-}: {
-  cx: number
-  cy: number
-  s: number
-  className?: string
-  strokeMain: string
-  strokeAlt: string
-}) {
-  const dx = 22 * s
-  const dy = 12 * s
-  const h = 38 * s
+/** Simplified 2D truss bridge (foreground over water) */
+function RiverBridge() {
+  const x0 = 48
+  const y0 = 272
+  const x1 = 1120
+  const y1 = 188
+  const n = 14
+  const topOff = -14
+  const pts: { bx: number; by: number; tx: number; ty: number }[] = []
+  for (let i = 0; i <= n; i++) {
+    const t = i / n
+    const bx = x0 + t * (x1 - x0)
+    const by = y0 + t * (y1 - y0)
+    const tx = bx + (y1 - y0) * 0.04
+    const ty = by + topOff
+    pts.push({ bx, by, tx, ty })
+  }
+  const segs: ReactNode[] = []
+  for (let i = 0; i < n; i++) {
+    const a = pts[i]
+    const b = pts[i + 1]
+    segs.push(
+      <path
+        key={`w-${i}`}
+        d={`M ${a.bx} ${a.by} L ${a.tx} ${a.ty} L ${b.tx} ${b.ty} L ${b.bx} ${b.by} Z`}
+        fill="rgba(110, 122, 138, 0.22)"
+        stroke="rgba(90, 102, 118, 0.55)"
+        strokeWidth={0.5}
+      />,
+    )
+    if (i % 2 === 0) {
+      segs.push(
+        <line
+          key={`d-${i}`}
+          x1={a.bx}
+          y1={a.by}
+          x2={b.tx}
+          y2={b.ty}
+          stroke="rgba(70, 82, 98, 0.65)"
+          strokeWidth={0.65}
+        />,
+      )
+    } else {
+      segs.push(
+        <line
+          key={`d-${i}`}
+          x1={a.tx}
+          y1={a.ty}
+          x2={b.bx}
+          y2={b.by}
+          stroke="rgba(70, 82, 98, 0.65)"
+          strokeWidth={0.65}
+        />,
+      )
+    }
+  }
   return (
-    <g transform={`translate(${cx}, ${cy})`}>
-      <g className={className}>
+    <g className="footer-animatic__bridge" fill="none">
+      <line
+        x1={x0}
+        y1={y0 + 4}
+        x2={x1}
+        y2={y1 + 4}
+        stroke="#5c6a7c"
+        strokeWidth={3.2}
+        strokeLinecap="round"
+      />
+      {segs}
+      <line
+        x1={x0}
+        y1={y0}
+        x2={x1}
+        y2={y1}
+        stroke="#8a96a8"
+        strokeWidth={2.2}
+        strokeLinecap="round"
+      />
+    </g>
+  )
+}
+
+/** Cyan “street mesh” + diagonals over the dense city (right side only) */
+function SmartCityMesh() {
+  const x0 = 508
+  const x1 = 1195
+  const yTop = 10
+  const yBot = HORIZON + 6
+  const diags: ReactNode[] = []
+  let k = 0
+  for (let x = x0 - 40; x < x1 + 80; x += 34) {
+    diags.push(
+      <line
+        key={`mesh-d-${k}`}
+        className={`footer-animatic__mesh-line footer-animatic__mesh-line--${k % 3}`}
+        x1={x}
+        y1={yBot}
+        x2={x + 140}
+        y2={yTop}
+        stroke="#22d3ee"
+        strokeWidth={0.55}
+        opacity={0.38}
+      />,
+    )
+    k++
+  }
+  const horiz: ReactNode[] = []
+  for (let y = yTop; y < yBot; y += 22) {
+    horiz.push(
+      <line
+        key={`mesh-h-${y}`}
+        className={`footer-animatic__mesh-line footer-animatic__mesh-line--${(y / 22) % 3}`}
+        x1={x0}
+        y1={y}
+        x2={x1}
+        y2={y + 6}
+        stroke="#06b6d4"
+        strokeWidth={0.45}
+        opacity={0.28}
+      />,
+    )
+  }
+  return (
+    <g className="footer-animatic__mesh">
+      <g clipPath="url(#fa-city-mesh-clip)">
+        {diags}
+        {horiz}
         <path
+          className="footer-animatic__mesh-arc"
           fill="none"
-          stroke={strokeMain}
-          strokeWidth={1.1 * s}
-          opacity={0.9}
-          d={`M 0 ${-dy} L ${dx} ${-2 * dy} L ${2 * dx} ${-dy} L ${dx} 0 Z`}
-        />
-        <path
-          fill="rgba(0,240,255,0.04)"
-          stroke={strokeMain}
-          strokeWidth={0.95 * s}
-          opacity={0.85}
-          d={`M ${dx} ${-2 * dy} L ${dx} ${-2 * dy - h} L ${2 * dx} ${-dy - h} L ${2 * dx} ${-dy}`}
-        />
-        <path
-          fill="none"
-          stroke={strokeAlt}
-          strokeWidth={0.85 * s}
-          opacity={0.75}
-          d={`M 0 ${-dy} L 0 ${-dy - h} L ${dx} ${-2 * dy - h} L ${dx} ${-2 * dy}`}
-        />
-        <path
-          fill="none"
-          stroke={strokeMain}
-          strokeWidth={0.8 * s}
-          opacity={0.55}
-          d={`M 0 ${-dy - h} L ${dx} ${-2 * dy - h} L ${2 * dx} ${-dy - h}`}
+          stroke="#22d3ee"
+          strokeWidth={0.7}
+          strokeDasharray="6 14"
+          strokeLinecap="round"
+          opacity={0.32}
+          d="M 520 168 Q 720 120 920 150 T 1160 128"
         />
       </g>
     </g>
   )
 }
 
-/**
- * Night skyline + coastal water (left) and digital-twin wireframe corridor (right).
- * Motion is scoped to this footer band only.
- */
-export function FooterAnimatic() {
-  const tallestFull = SKYLINE.reduce(
-    (a, b) => (b.h + (b.step ? 14 : 0) > a.h + (a.step ? 14 : 0) ? b : a),
-    SKYLINE[0],
+function worldX(localX: number) {
+  return SKYLINE_SHIFT + localX
+}
+
+/** Extra translucent “twin” volumes on towers (smart-city highlights) */
+function TwinVoxels() {
+  const idxs = [6, 10, 14]
+  return (
+    <g className="footer-animatic__voxels">
+      {idxs.map((i) => {
+        const b = SKYLINE[i]
+        if (!b) {
+          return null
+        }
+        const x = worldX(b.x)
+        const baseY = HORIZON - b.h
+        return (
+          <rect
+            key={`vx-${i}`}
+            className="footer-animatic__voxel"
+            x={x - 2}
+            y={baseY + b.h * 0.08}
+            width={b.w + 4}
+            height={b.h * 0.78}
+            rx={1.5}
+            fill="rgba(34, 211, 238, 0.09)"
+            stroke="#22d3ee"
+            strokeWidth={0.9}
+          />
+        )
+      })}
+    </g>
   )
-  const tH = tallestFull.h + (tallestFull.step ? 14 : 0)
-  const beaconX = tallestFull.x + tallestFull.w / 2
-  const beaconY = HORIZON - tH - 4
+}
 
-  const stars = Array.from({ length: 48 }, (_, i) => ({
-    x: 12 + (i * 73) % 640,
-    y: 8 + (i * 47 + 13 * (i % 5)) % 95,
-    r: 0.6 + (i % 3) * 0.35,
-    d: i % 9,
-  }))
+function DataChip({ wx, wy, delayClass = '' }: { wx: number; wy: number; delayClass?: string }) {
+  return (
+    <g transform={`translate(${wx},${wy})`}>
+      <g className={['footer-animatic__data-chip', delayClass].filter(Boolean).join(' ')}>
+        <rect x={0} y={0} width={15} height={15} rx={2.5} fill="rgba(6, 182, 212, 0.92)" />
+        <path
+          d="M4.5 11V6L7.5 4l3 2v5"
+          fill="none"
+          stroke="#f0f9ff"
+          strokeWidth={1.05}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M4.5 11h6" stroke="#f0f9ff" strokeWidth={0.9} strokeLinecap="round" />
+      </g>
+    </g>
+  )
+}
 
+/** Footer SVG: river-left, city-right, cyan mesh — no floating UI card. */
+export function FooterAnimatic() {
   return (
     <div className="footer-animatic" aria-hidden>
       <svg
         className="footer-animatic__svg"
         viewBox="0 0 1200 320"
         xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="xMidYMid meet"
       >
         <defs>
-          <linearGradient id="fa-night-sky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#050510" />
-            <stop offset="55%" stopColor="#12102a" />
-            <stop offset="100%" stopColor="#1a1538" />
+          <linearGradient id="fa-day-sky" x1="0" y1="0" x2="1" y2="0.25">
+            <stop offset="0%" stopColor="#9cb9d4" />
+            <stop offset="38%" stopColor="#c8dff0" />
+            <stop offset="100%" stopColor="#e8f4fc" />
           </linearGradient>
-          <radialGradient id="fa-moon" cx="82%" cy="38%" r="35%">
-            <stop offset="0%" stopColor="#f4a742" stopOpacity="0.35" />
-            <stop offset="45%" stopColor="#c084fc" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+          <linearGradient id="fa-atmosphere-left" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="rgba(4, 12, 28, 0.58)" />
+            <stop offset="36%" stopColor="rgba(6, 18, 36, 0.22)" />
+            <stop offset="72%" stopColor="rgba(8, 20, 40, 0)" />
+          </linearGradient>
+          <linearGradient id="fa-river" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#0c1628" />
+            <stop offset="55%" stopColor="#060d18" />
+            <stop offset="100%" stopColor="#03060c" />
+          </linearGradient>
+          <linearGradient id="fa-water-left" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="rgba(0, 4, 12, 0.55)" />
+            <stop offset="55%" stopColor="rgba(0, 4, 12, 0.12)" />
+            <stop offset="100%" stopColor="rgba(0, 4, 12, 0)" />
+          </linearGradient>
+          <linearGradient id="fa-river-gleam" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="rgba(34, 211, 238, 0)" />
+            <stop offset="45%" stopColor="rgba(34, 211, 238, 0.14)" />
+            <stop offset="100%" stopColor="rgba(34, 211, 238, 0)" />
+          </linearGradient>
+          <radialGradient id="fa-sun-haze" cx="88%" cy="12%" r="45%">
+            <stop offset="0%" stopColor="rgba(255, 255, 255, 0.5)" />
+            <stop offset="40%" stopColor="rgba(255, 255, 255, 0.08)" />
+            <stop offset="100%" stopColor="rgba(255, 255, 255, 0)" />
           </radialGradient>
-          <linearGradient id="fa-water" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#070f22" />
-            <stop offset="100%" stopColor="#040812" />
-          </linearGradient>
-          <linearGradient id="fa-twin-panel" x1="1" y1="0" x2="0" y2="0">
-            <stop offset="0%" stopColor="#060d1a" stopOpacity="0.25" />
-            <stop offset="35%" stopColor="#070d18" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#050a14" stopOpacity="0.92" />
-          </linearGradient>
-          <filter id="fa-cyan-glow" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="2" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <mask id="fa-river-mask">
+            <rect x="0" y={HORIZON} width="1200" height={320 - HORIZON} fill="white" />
+          </mask>
+          <clipPath id="fa-city-mesh-clip">
+            <rect x="500" y="6" width="698" height="182" />
+          </clipPath>
         </defs>
 
-        <rect width="1200" height="320" fill="url(#fa-night-sky)" />
-        <rect width="1200" height="318" fill="url(#fa-moon)" />
+        <rect width="1200" height="320" fill="url(#fa-day-sky)" />
+        <rect width="1200" height="200" fill="url(#fa-sun-haze)" />
+        <rect width="1200" height={HORIZON} fill="url(#fa-atmosphere-left)" />
 
-        {stars.map((s, i) => (
-          <circle
-            key={`st-${i}`}
-            className={`footer-animatic__star footer-animatic__star--${s.d}`}
-            cx={s.x}
-            cy={s.y}
-            r={s.r}
-            fill="#f0f4ff"
-            opacity={0.5 + (i % 4) * 0.12}
-          />
-        ))}
-
-        {/* Digital twin zone (right) — under skyline in z */}
-        <rect x="560" y="0" width="660" height="320" fill="url(#fa-twin-panel)" />
-
-        {/* Perspective grid */}
-        <g
-          className="footer-animatic__persp-grid"
-          fill="none"
-          stroke="#00f0ff"
-          strokeWidth="0.55"
-          opacity="0.35"
-        >
-          {Array.from({ length: 9 }).map((_, i) => (
-            <line
-              key={`pv-${i}`}
-              x1={720 + i * 52}
-              y1="320"
-              x2={920 + i * 28}
-              y2="115"
-            />
-          ))}
-          {Array.from({ length: 7 }).map((_, i) => (
-            <line
-              key={`ph-${i}`}
-              x1="620"
-              y1={160 + i * 28}
-              x2="1180"
-              y2={140 + i * 26}
-            />
+        <g className="footer-animatic__skyline" transform={`translate(${SKYLINE_SHIFT}, 0)`}>
+          {SKYLINE.map((b, i) => (
+            <SkylineBuilding key={`b-${b.x}-${i}`} {...b} bi={i} highlight={i === HIGHLIGHT_INDEX} />
           ))}
         </g>
 
-        <g
-          className="footer-animatic__hex"
-          fill="none"
-          stroke="#00f0ff"
-          strokeWidth="0.85"
-          opacity="0.55"
-          transform="translate(620, 128)"
-        >
-          <path d="M 20 36 L 36 28 L 52 36 L 52 52 L 36 60 L 20 52 Z" />
-          <path d="M 56 40 L 72 32 L 88 40 L 88 56 L 72 64 L 56 56 Z" />
-          <path d="M 38 66 L 54 58 L 70 66 L 70 82 L 54 90 L 38 82 Z" />
-        </g>
+        <TwinVoxels />
+        <SmartCityMesh />
 
-        <path
-          className="footer-animatic__data-arc"
-          fill="none"
-          stroke="#00f0ff"
-          strokeWidth="1.15"
-          strokeDasharray="8 12"
-          strokeLinecap="round"
-          opacity="0.42"
-          d="M 620 92 Q 840 42 1040 78 T 1180 48"
-        />
+        {[5, 9, 13].map((i, j) => {
+          const b = SKYLINE[i]
+          const wx = worldX(b.x + b.w / 2) - 7.5
+          const wy = HORIZON - b.h - 20
+          const delayClass = j === 1 ? 'footer-animatic__data-chip--d1' : j === 2 ? 'footer-animatic__data-chip--d2' : ''
+          return <DataChip key={`chip-${i}`} wx={wx} wy={wy} delayClass={delayClass} />
+        })}
 
-        <g filter="url(#fa-cyan-glow)">
-          <WireCube
-            className="footer-animatic__cube footer-animatic__cube--a"
-            cx={758}
-            cy={248}
-            s={0.65}
-            strokeMain="#22d3ee"
-            strokeAlt="#fb923c"
-          />
-          <WireCube
-            className="footer-animatic__cube footer-animatic__cube--b"
-            cx={902}
-            cy={232}
-            s={0.85}
-            strokeMain="#fb923c"
-            strokeAlt="#22d3ee"
-          />
-          <WireCube
-            className="footer-animatic__cube footer-animatic__cube--c"
-            cx={1068}
-            cy={212}
-            s={1.05}
-            strokeMain="#a78bfa"
-            strokeAlt="#22d3ee"
-          />
-        </g>
-
-        <circle
-          className="footer-animatic__node footer-animatic__inner-node"
-          cx="848"
-          cy="196"
-          r="4"
-          fill="#fb923c"
-        />
-        <circle className="footer-animatic__node footer-animatic__node--d" cx="972" cy="168" r="3.5" fill="#22d3ee" />
-        <circle className="footer-animatic__node footer-animatic__node--t" cx="1090" cy="148" r="3" fill="#a78bfa" />
-
-        {/* Skyline */}
-        <rect
-          x="0"
-          y={HORIZON}
-          width="740"
-          height={320 - HORIZON}
-          fill="url(#fa-water)"
-        />
+        <rect x="0" y={HORIZON} width="1200" height={320 - HORIZON} fill="url(#fa-river)" />
+        <rect x="0" y={HORIZON} width="520" height={320 - HORIZON} fill="url(#fa-water-left)" />
         <line
           x1="0"
           y1={HORIZON}
-          x2="740"
+          x2="1200"
           y2={HORIZON}
-          stroke="rgba(0,240,255,0.15)"
-          strokeWidth="1"
+          stroke="rgba(34, 211, 238, 0.22)"
+          strokeWidth={1.2}
         />
 
-        {SKYLINE.map((b, i) => (
-          <SkylineBuilding key={`b-${b.x}`} {...b} bi={i} />
-        ))}
-
-        <circle className="footer-animatic__beacon" cx={beaconX} cy={beaconY} r="3" fill="#ef4444" />
-
-        {/* Water band detail + boats */}
-        <g opacity="0.35" stroke="rgba(0,240,255,0.25)" strokeWidth="0.6" fill="none">
-          <path d="M 0 228 Q 180 224 360 228 T 720 228" />
-          <path d="M 0 248 Q 200 244 400 248 T 720 246" />
+        <g className="footer-animatic__river" mask="url(#fa-river-mask)">
+          <rect
+            className="footer-animatic__river-shimmer"
+            x="0"
+            y={HORIZON}
+            width="1200"
+            height={320 - HORIZON}
+            fill="url(#fa-river-gleam)"
+            opacity={0.5}
+          />
+          <g className="footer-animatic__river-lines" fill="none" stroke="rgba(34,211,238,0.12)" strokeWidth="0.7">
+            <path d="M -40 214 Q 160 208 360 214 T 760 212 T 1240 216" />
+            <path d="M -80 232 Q 140 226 340 232 T 720 228 T 1280 234" />
+            <path d="M -20 252 Q 200 246 400 252 T 800 248 T 1220 254" />
+          </g>
         </g>
 
-        <g className="footer-animatic__boat footer-animatic__boat--a" transform="translate(0,0)">
-          <path d="M 40 242 L 52 238 L 64 242 L 62 248 L 42 248 Z" fill="#0c1424" stroke="rgba(255,255,255,0.08)" strokeWidth="0.4" />
-          <circle cx="56" cy="241" r="1.6" fill="#22c55e" />
-          <circle cx="47" cy="241" r="1.6" fill="#ef4444" />
-        </g>
-        <g className="footer-animatic__boat footer-animatic__boat--b">
-          <path d="M 280 254 L 298 248 L 318 254 L 314 262 L 284 262 Z" fill="#0c1424" stroke="rgba(255,255,255,0.08)" strokeWidth="0.4" />
-          <circle cx="308" cy="252" r="1.8" fill="#22c55e" />
-          <circle cx="292" cy="252" r="1.8" fill="#ef4444" />
-        </g>
-        <g className="footer-animatic__boat footer-animatic__boat--c">
-          <path d="M 520 236 L 532 232 L 546 236 L 544 242 L 522 242 Z" fill="#0c1424" stroke="rgba(255,255,255,0.07)" strokeWidth="0.35" />
-          <circle cx="540" cy="239" r="1.4" fill="#22c55e" />
-          <circle cx="528" cy="239" r="1.4" fill="#ef4444" />
+        <RiverBridge />
+
+        <g className="footer-animatic__twin-nodes" fill="#22d3ee">
+          <circle className="footer-animatic__twin-node" cx="148" cy="112" r="2.6" opacity={0.82} />
+          <circle className="footer-animatic__twin-node" cx="268" cy="96" r="2.2" opacity={0.68} />
+          <circle className="footer-animatic__twin-node" cx="412" cy="124" r="2.4" opacity={0.72} />
         </g>
 
-        <text
-          transform={`translate(1182, ${HORIZON + 36}) rotate(-90)`}
-          textAnchor="start"
-          fill="rgba(255,255,255,0.45)"
-          fontSize="11"
-          fontWeight="600"
-          letterSpacing="0.42em"
-          fontFamily="Inter, system-ui, sans-serif"
-        >
-          {`FLORIDA DIGITAL TWIN · ${YEAR}`}
-        </text>
-
-        <text
-          x="24"
-          y="312"
-          fill="rgba(255,255,255,0.28)"
-          fontSize="9"
-          letterSpacing="0.32em"
-          fontFamily="'JetBrains Mono', ui-monospace, monospace"
-        >
-          LIVE SKY · AUTO-CYCLING
-        </text>
-
-        <text
-          x="720"
-          y="308"
-          textAnchor="middle"
-          fill="rgba(255,255,255,0.22)"
-          fontSize="8"
-          letterSpacing="0.2em"
-          fontFamily="Inter, system-ui, sans-serif"
-        >
-          DATA MESH · GEOSPATIAL TWIN
-        </text>
       </svg>
     </div>
   )

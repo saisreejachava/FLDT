@@ -227,27 +227,6 @@ export default function BlogsPage() {
           )}
         </main>
       </div>
-
-      <footer className="blogs-footer">
-        <div className="container">
-          <div className="blogs-footer__content">
-            <div className="blogs-footer__brand">
-              <img src="/images/splash-logo-image.png" alt="Florida Digital Twin" />
-              <span>Florida Digital Twin</span>
-            </div>
-            <p>Building resilient communities through digital innovation.</p>
-            <div className="blogs-footer__links">
-              <Link to="/">Home</Link>
-              <Link to="/blogs">Blog</Link>
-              <a href="/cms">Admin</a>
-              <Link to="/login">Login</Link>
-            </div>
-          </div>
-          <div className="blogs-footer__bottom">
-            <p>© {new Date().getFullYear()} Florida Digital Twin. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

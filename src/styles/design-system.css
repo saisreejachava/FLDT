@@ -24,7 +24,8 @@
   --muted: #a3a3a3;
   --border: rgba(255, 255, 255, 0.1);
 
-  --container: 1180px;
+  /* Readable line length on mobile; scales up on large / ultra-wide screens */
+  --container: 1400px;
 
   /* Semantic aliases (legacy vars across landing.css) */
   --primary: var(--ns-primary);
@@ -85,6 +86,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  /* Match page canvas so no default UA canvas shows as a hairline at the viewport top */
+  background-color: var(--bg);
+  /* Reserve scrollbar width so expanding hero cards don’t toggle the gutter and “zoom” the layout */
+  scrollbar-gutter: stable;
 }
 
 body {

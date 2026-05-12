@@ -15,7 +15,7 @@ export function SiteNavbar() {
         <Link to="/" className="site-shell-nav__brand" onClick={close} aria-label="Florida Digital Twin home">
           <img
             className="site-shell-nav__logo"
-            src="/images/splash-logo-image.png"
+            src="/images/splash-logo-image.svg"
             alt=""
             width={28}
             height={28}
@@ -46,12 +46,12 @@ export function SiteNavbar() {
           <NavLink to="/products" className={({ isActive }) => navClass(isActive)} onClick={close}>
             Products
           </NavLink>
-          <Link to="/#communities" className="site-shell-nav__link" onClick={close}>
+          <NavLink to="/communities" className={({ isActive }) => navClass(isActive)} onClick={close}>
             Communities
-          </Link>
-          <Link to="/#resources" className="site-shell-nav__link" onClick={close}>
+          </NavLink>
+          <NavLink to="/resources" className={({ isActive }) => navClass(isActive)} onClick={close}>
             Resources
-          </Link>
+          </NavLink>
           <NavLink to="/about" className={({ isActive }) => navClass(isActive)} onClick={close}>
             About
           </NavLink>

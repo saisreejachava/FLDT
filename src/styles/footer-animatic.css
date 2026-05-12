@@ -1,10 +1,10 @@
 .footer-animatic {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
   min-height: 200px;
   max-height: 320px;
-  contain: content;
+  contain: layout style;
   isolation: isolate;
 }
 
@@ -14,56 +14,7 @@
   height: clamp(200px, 26vw, 320px);
 }
 
-/* Stars */
-.footer-animatic__star {
-  animation: fa-star-twinkle 5.5s ease-in-out infinite;
-}
-
-.footer-animatic__star--1 {
-  animation-delay: 0.4s;
-}
-
-.footer-animatic__star--2 {
-  animation-delay: 0.9s;
-}
-
-.footer-animatic__star--3 {
-  animation-delay: 1.4s;
-}
-
-.footer-animatic__star--4 {
-  animation-delay: 1.9s;
-}
-
-.footer-animatic__star--5 {
-  animation-delay: 2.3s;
-}
-
-.footer-animatic__star--6 {
-  animation-delay: 2.8s;
-}
-
-.footer-animatic__star--7 {
-  animation-delay: 3.2s;
-}
-
-.footer-animatic__star--8 {
-  animation-delay: 3.7s;
-}
-
-@keyframes fa-star-twinkle {
-  0%,
-  100% {
-    opacity: 0.28;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-/* Lit windows */
+/* Building windows — warm glints (daytime offices) */
 .footer-animatic__win {
   animation: fa-window-flicker 4.2s ease-in-out infinite;
 }
@@ -106,213 +57,262 @@
 @keyframes fa-window-flicker {
   0%,
   100% {
-    opacity: 0.35;
+    opacity: 0.42;
   }
   22% {
     opacity: 0.95;
   }
   48% {
-    opacity: 0.5;
+    opacity: 0.55;
   }
   72% {
     opacity: 1;
   }
 }
 
-.footer-animatic__beacon {
-  animation: fa-beacon-blink 2.2s ease-in-out infinite;
+/* Cyan “parcel / twin” selection ring */
+.footer-animatic__hl-glow {
+  animation: fa-hl-glow 2.8s ease-in-out infinite;
 }
 
-@keyframes fa-beacon-blink {
-  0%,
-  40%,
-  100% {
-    opacity: 1;
-  }
-  45%,
-  90% {
-    opacity: 0.18;
-  }
+.footer-animatic__hl-stroke {
+  animation: fa-hl-stroke 2.8s ease-in-out infinite;
 }
 
-.footer-animatic__persp-grid {
-  animation: fa-grid-breathe 10s ease-in-out infinite;
-}
-
-@keyframes fa-grid-breathe {
+@keyframes fa-hl-glow {
   0%,
   100% {
-    opacity: 0.28;
+    opacity: 0.55;
   }
   50% {
-    opacity: 0.48;
+    opacity: 0.95;
   }
 }
 
-.footer-animatic__hex {
-  animation: fa-hex-breathe 7s ease-in-out infinite;
-}
-
-@keyframes fa-hex-breathe {
+@keyframes fa-hl-stroke {
   0%,
   100% {
-    opacity: 0.38;
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Water shimmer + slow horizontal drift */
+.footer-animatic__river-shimmer {
+  animation: fa-river-shimmer 9s ease-in-out infinite;
+}
+
+@keyframes fa-river-shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
   }
   50% {
     opacity: 0.62;
   }
 }
 
-.footer-animatic__data-arc {
-  stroke-dashoffset: 0;
-  animation: fa-data-flow 12s linear infinite;
+.footer-animatic__river-lines {
+  animation: fa-river-drift 14s linear infinite;
 }
 
-@keyframes fa-data-flow {
+@keyframes fa-river-drift {
+  from {
+    transform: translateX(0);
+  }
   to {
-    stroke-dashoffset: -220;
+    transform: translateX(-56px);
   }
 }
 
-.footer-animatic__cube--a {
-  animation: fa-cube-float 7s ease-in-out infinite;
+/* Foreground truss — subtle sheen */
+.footer-animatic__bridge {
+  animation: fa-bridge-settle 10s ease-in-out infinite;
 }
 
-.footer-animatic__cube--b {
-  animation: fa-cube-float 8s ease-in-out 0.6s infinite;
-}
-
-.footer-animatic__cube--c {
-  animation: fa-cube-float 9s ease-in-out 1.2s infinite;
-}
-
-@keyframes fa-cube-float {
+@keyframes fa-bridge-settle {
   0%,
   100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.footer-animatic__node {
-  animation: fa-node-pulse 3.2s ease-in-out infinite;
-}
-
-.footer-animatic__node--d {
-  animation-delay: 0.8s;
-}
-
-.footer-animatic__node--t {
-  animation-delay: 1.6s;
-}
-
-.footer-animatic__inner-node {
-  animation-duration: 2.8s;
-  animation-delay: 0.35s;
-}
-
-@keyframes fa-node-pulse {
-  0%,
-  100% {
-    opacity: 0.35;
+    opacity: 0.92;
   }
   50% {
     opacity: 1;
   }
 }
 
-.footer-animatic__boat--a {
-  animation: fa-boat-slow 28s linear infinite;
+/* Sparse cyan “sensor” points over the scene */
+.footer-animatic__twin-node {
+  animation: fa-twin-node 3.6s ease-in-out infinite;
 }
 
-.footer-animatic__boat--b {
-  animation: fa-boat-mid 36s linear -8s infinite;
+.footer-animatic__twin-node:nth-child(2) {
+  animation-delay: 0.7s;
 }
 
-.footer-animatic__boat--c {
-  animation: fa-boat-fast 22s linear -4s infinite;
+.footer-animatic__twin-node:nth-child(3) {
+  animation-delay: 1.4s;
 }
 
-@keyframes fa-boat-slow {
-  from {
-    transform: translateX(-80px);
+@keyframes fa-twin-node {
+  0%,
+  100% {
+    opacity: 0.35;
   }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* Cyan street grid — data-flow dash speeds */
+.footer-animatic__mesh-line--0 {
+  stroke-dasharray: 10 18;
+  animation: fa-mesh-dash-a 14s linear infinite;
+}
+
+.footer-animatic__mesh-line--1 {
+  stroke-dasharray: 6 22;
+  animation: fa-mesh-dash-b 18s linear infinite;
+}
+
+.footer-animatic__mesh-line--2 {
+  stroke-dasharray: 14 20;
+  animation: fa-mesh-dash-c 22s linear infinite;
+}
+
+@keyframes fa-mesh-dash-a {
   to {
-    transform: translateX(820px);
+    stroke-dashoffset: -280;
   }
 }
 
-@keyframes fa-boat-mid {
-  from {
-    transform: translateX(-100px);
-  }
+@keyframes fa-mesh-dash-b {
   to {
-    transform: translateX(900px);
+    stroke-dashoffset: 320;
   }
 }
 
-@keyframes fa-boat-fast {
-  from {
-    transform: translateX(-60px);
-  }
+@keyframes fa-mesh-dash-c {
   to {
-    transform: translateX(780px);
+    stroke-dashoffset: -360;
+  }
+}
+
+.footer-animatic__mesh-arc {
+  animation: fa-mesh-arc 16s linear infinite;
+}
+
+@keyframes fa-mesh-arc {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+
+.footer-animatic__voxel {
+  animation: fa-voxel-pulse 3.4s ease-in-out infinite;
+}
+
+.footer-animatic__voxel:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.footer-animatic__voxel:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes fa-voxel-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.footer-animatic__data-chip {
+  animation: fa-chip-bob 4s ease-in-out infinite;
+}
+
+.footer-animatic__data-chip--d1 {
+  animation-delay: 0.65s;
+}
+
+.footer-animatic__data-chip--d2 {
+  animation-delay: 1.25s;
+}
+
+@keyframes fa-chip-bob {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate(0, -3px);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-animatic__star,
   .footer-animatic__win,
-  .footer-animatic__beacon,
-  .footer-animatic__persp-grid,
-  .footer-animatic__hex,
-  .footer-animatic__data-arc,
-  .footer-animatic__cube--a,
-  .footer-animatic__cube--b,
-  .footer-animatic__cube--c,
-  .footer-animatic__node,
-  .footer-animatic__boat--a,
-  .footer-animatic__boat--b,
-  .footer-animatic__boat--c {
+  .footer-animatic__hl-glow,
+  .footer-animatic__hl-stroke,
+  .footer-animatic__river-shimmer,
+  .footer-animatic__river-lines,
+  .footer-animatic__bridge,
+  .footer-animatic__twin-node,
+  .footer-animatic__mesh-line--0,
+  .footer-animatic__mesh-line--1,
+  .footer-animatic__mesh-line--2,
+  .footer-animatic__mesh-arc,
+  .footer-animatic__voxel,
+  .footer-animatic__data-chip {
     animation: none;
   }
 
-  .footer-animatic__star {
-    opacity: 0.75;
-    transform: none;
-  }
-
   .footer-animatic__win {
-    opacity: 0.82;
+    opacity: 0.88;
   }
 
-  .footer-animatic__beacon {
-    opacity: 0.92;
+  .footer-animatic__hl-glow {
+    opacity: 0.75;
   }
 
-  .footer-animatic__persp-grid {
-    opacity: 0.38;
+  .footer-animatic__hl-stroke {
+    opacity: 0.9;
   }
 
-  .footer-animatic__hex {
-    opacity: 0.5;
+  .footer-animatic__river-shimmer {
+    opacity: 0.48;
   }
 
-  .footer-animatic__cube--a,
-  .footer-animatic__cube--b,
-  .footer-animatic__cube--c {
+  .footer-animatic__river-lines {
     transform: none;
   }
 
-  .footer-animatic__node {
-    opacity: 0.68;
+  .footer-animatic__twin-node {
+    opacity: 0.75;
   }
 
-  .footer-animatic__boat--a,
-  .footer-animatic__boat--b,
-  .footer-animatic__boat--c {
-    transform: translateX(260px);
+  .footer-animatic__mesh-line--0,
+  .footer-animatic__mesh-line--1,
+  .footer-animatic__mesh-line--2 {
+    stroke-dasharray: unset;
+  }
+
+  .footer-animatic__mesh-arc {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+
+  .footer-animatic__voxel {
+    opacity: 0.72;
+  }
+
+  .footer-animatic__data-chip {
+    transform: none;
+    opacity: 0.92;
   }
 }

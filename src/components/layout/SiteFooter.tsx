@@ -1,96 +1,78 @@
-import { Link } from 'react-router-dom'
 import { FooterAnimatic } from './FooterAnimatic'
+import { FOOTER_ACKNOWLEDGEMENT } from '../../data/footerCopy'
+
+function scrollToTop() {
+  const reduce =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+}
 
 export function SiteFooter() {
+  const year = new Date().getFullYear()
+
   return (
     <footer className="site-shell-footer">
-      <FooterAnimatic />
-
-      <div className="site-shell-footer__hero">
-        <div className="container site-shell-footer__hero-inner">
-          <p className="site-shell-footer__kicker">For further information and enquiries</p>
-          <a href="#subscribe" className="site-shell-footer__subscribe">
-            Subscribe
-            <span aria-hidden>→</span>
-          </a>
-        </div>
-      </div>
-
-      <div className="container site-shell-footer__grid">
-        <div className="site-shell-footer__col site-shell-footer__brand">
-          <div className="site-shell-footer__brand-row">
-            <img src="/images/splash-logo-image.png" alt="" width={26} height={26} />
-            <span>Florida Digital Twin</span>
+      <div className="site-shell-footer__canvas">
+        <FooterAnimatic />
+        <div className="site-shell-footer__scrim" aria-hidden />
+        <div className="container site-shell-footer__inner">
+          <div className="site-shell-footer__top-bar">
+            <button
+              type="button"
+              className="site-shell-footer__back-top"
+              onClick={scrollToTop}
+              aria-label="Back to top of page"
+            >
+              Back to top
+              <svg
+                className="site-shell-footer__back-top-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                aria-hidden={true}
+              >
+                <path
+                  d="M6 16l6-6 6 6"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
           </div>
-          <p>
-            Geospatial digital twin research and tools for understanding complex social, urban,
-            and environmental systems across Florida.
-          </p>
+          <div className="site-shell-footer__stack">
+            <div className="site-shell-footer__cta-row">
+              <p className="site-shell-footer__kicker">For further information and enquiries</p>
+              <a href="#subscribe" className="site-shell-footer__subscribe">
+                <span className="site-shell-footer__subscribe-label">
+                  Subscribe
+                  <span aria-hidden>→</span>
+                </span>
+              </a>
+            </div>
+            <p className="site-shell-footer__ack">{FOOTER_ACKNOWLEDGEMENT}</p>
+            <div className="site-shell-footer__legal-row">
+              <span className="site-shell-footer__copyright">© {year} University of Florida</span>
+              <span className="site-shell-footer__legal-dot" aria-hidden>
+                ·
+              </span>
+              <a className="site-shell-footer__legal-link" href="#privacy">
+                Privacy
+              </a>
+              <span className="site-shell-footer__legal-dot" aria-hidden>
+                ·
+              </span>
+              <a className="site-shell-footer__legal-link" href="#terms">
+                Terms of use
+              </a>
+            </div>
+            <p className="site-shell-footer__wordmark">
+              <abbr title="Florida Digital Twin">FLDT</abbr>
+            </p>
+          </div>
         </div>
-
-        <div className="site-shell-footer__col">
-          <h3 className="site-shell-footer__heading">Explore</h3>
-          <ul>
-            <li>
-              <Link to="/">Home</Link>
-            </li>
-            <li>
-              <Link to="/products">Products</Link>
-            </li>
-            <li>
-              <Link to="/about">About</Link>
-            </li>
-            <li>
-              <Link to="/blogs">Blog</Link>
-            </li>
-            <li>
-              <Link to="/people">People</Link>
-            </li>
-          </ul>
-        </div>
-
-        <div className="site-shell-footer__col">
-          <h3 className="site-shell-footer__heading">Resources</h3>
-          <ul>
-            <li>
-              <Link to="/blogs">Blog &amp; updates</Link>
-            </li>
-            <li>
-              <a href="/#resources">Publications &amp; docs</a>
-            </li>
-            <li>
-              <a href="/#partners">Partners</a>
-            </li>
-            <li>
-              <a href="/cms">Admin (CMS)</a>
-            </li>
-          </ul>
-        </div>
-
-        <div className="site-shell-footer__col">
-          <h3 className="site-shell-footer__heading">Contact</h3>
-          <p className="site-shell-footer__muted">
-            University of Florida — Florida Digital Twin program
-          </p>
-          <a className="site-shell-footer__cta" href="mailto:info@example.com">
-            Get in touch
-          </a>
-        </div>
-      </div>
-
-      <div className="site-shell-footer__bottom">
-        <div className="container site-shell-footer__bottom-inner">
-          <span>© {new Date().getFullYear()} University of Florida</span>
-          <span className="site-shell-footer__legal">
-            <a href="#privacy">Privacy</a>
-            <span aria-hidden>·</span>
-            <a href="#terms">Terms of use</a>
-          </span>
-        </div>
-      </div>
-
-      <div className="site-shell-footer__mega-word" aria-hidden>
-        FLDT
       </div>
     </footer>
   )

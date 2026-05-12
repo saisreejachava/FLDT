@@ -1,6 +1,5 @@
 import { useInView } from '../hooks/useInView'
 import { AboutPillarVisual } from '../components/about/AboutPillarVisual'
-import { PeopleCornerChip } from '../components/people'
 import '../styles/about-page.css'
 
 const PILLARS = [
@@ -64,8 +63,6 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-
-      <PeopleCornerChip className="people-corner-chip--about" />
 
       <section className="about-pillars">
         <div className="container">

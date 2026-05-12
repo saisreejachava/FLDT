@@ -69,7 +69,7 @@ export function LandingHeroFrameSequence() {
 
     const finalizeSwap = (incoming: HTMLImageElement, outgoing: HTMLImageElement, nextIdx: number) => {
       if (cancelled) return
-      /* Instant reveal: incoming on top at full opacity so nothing blends with the scrim or the old frame. */
+      /* Incoming on top at full opacity first, then hide outgoing — avoids a dark flash between buffers. */
       incoming.style.zIndex = '2'
       outgoing.style.zIndex = '1'
       incoming.style.opacity = '1'
